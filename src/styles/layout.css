@@ -1,0 +1,27 @@
+.wrap {
+  width: 100%;
+  padding-inline: var(--pad);
+  margin-inline: auto;
+  max-width: 1840px;
+}
+
+main, .footer { position: relative; }
+
+/*
+ * Layering with the shared canvas (fixed, z-index 1):
+ *  – section backgrounds paint beneath it; scenes draw into their element's rect
+ *  – content overlapping a scene sits above it (z-index 2)
+ *  – anything that creates its own stacking context (sticky, clip-path) must be lifted to
+ *    z-index 2 as a whole, so containers holding a scene drop their background when GL is live
+ *    (the background then only serves as the static fallback / first paint).
+ */
+[data-scene] { position: absolute; inset: 0; }
+[data-scene] ~ * { position: relative; z-index: 2; }
+[data-reveal='mask'], .ingr__sticky, .process__sticky { position: relative; z-index: 2; }
+.ingr__sticky, .process__sticky { position: sticky; }
+html.has-gl .intro__wide,
+html.has-gl .cap__media:not(.cap__media--grid),
+html.has-gl .quality__media,
+html.has-gl .process__visual { background: transparent; }
+
+section { position: relative; }

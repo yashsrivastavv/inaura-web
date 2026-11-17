@@ -1,0 +1,44 @@
+/* Editorial type system: Instrument Serif for voice, Manrope for information. */
+
+.display {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(3.3rem, 8.4vw, 10.4rem);
+  line-height: 0.9;
+  letter-spacing: -0.028em;
+  font-feature-settings: 'kern', 'liga', 'dlig';
+}
+.display--m { font-size: clamp(2.7rem, 5.6vw, 6.6rem); line-height: 0.94; letter-spacing: -0.024em; }
+.display em, .serif em { font-style: italic; letter-spacing: -0.01em; }
+
+.serif { font-family: var(--serif); font-weight: 400; letter-spacing: -0.01em; }
+
+.line { display: block; overflow: hidden; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+.line > span { display: block; }
+
+.eyebrow {
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  line-height: 1.4;
+}
+
+.lede {
+  font-size: clamp(1.05rem, 1.25vw, 1.3rem);
+  line-height: 1.55;
+  font-weight: 400;
+  letter-spacing: -0.005em;
+  max-width: 34ch;
+}
+
+.num {
+  font-family: var(--serif);
+  font-feature-settings: 'lnum', 'tnum';
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: 0;
+}
+
+p { max-width: 62ch; }
+p.eyebrow { max-width: none; }
