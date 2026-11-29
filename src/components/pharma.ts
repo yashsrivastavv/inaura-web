@@ -70,7 +70,15 @@ function initTilt() {
     el.style.setProperty('--ry', `${(x * max).toFixed(2)}deg`);
     el.style.setProperty('--rx', `${(-y * max).toFixed(2)}deg`);
   };
-  const reset = (el: HTMLElement) => { el.style.setProperty('--rx', '0deg'); el.style.setProperty('--ry', '0deg'); };
+  const reset = (el: HTMLElement) => {
+    el.style.setProperty('--rx', '0deg'); el.style.setProperty('--ry', '0deg');
+    // Product cards sit next to GL scenes: once they settle flat, drop the transform entirely.
+    if (el.parentElement?.matches('.card')) {
+      window.setTimeout(() => {
+        if (el.style.getPropertyValue('--rx') === '0deg' && el.style.getPropertyValue('--ry') === '0deg') el.classList.remove('is-tilting');
+      }, 320);
+    }
+  };
 
   document.addEventListener('pointermove', (e) => {
     if (e.pointerType !== 'mouse') return;
