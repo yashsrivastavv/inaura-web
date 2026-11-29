@@ -25,12 +25,14 @@
 
   <!-- ─────────────────────────── NAVIGATION ─────────────────────────── -->
   <header class="nav" data-nav>
+    <div class="nav__progress" aria-hidden="true"><i data-nav-progress></i></div>
     <div class="nav__inner">
       <a class="nav__logo" href="#top" aria-label="InAura — back to top"><span class="logo-mask logo-mask--word" aria-hidden="true"></span></a>
       <nav class="nav__links" aria-label="Primary">
         <a href="#about">About</a>
         <a href="#capabilities">Capabilities</a>
         <a href="#formulas">Formulas</a>
+        <a href="#pathway">Pathway</a>
         <a href="#quality">Quality</a>
         <a href="#contact">Contact</a>
       </nav>
@@ -44,8 +46,9 @@
       <a href="#about"><small>01</small>About</a>
       <a href="#capabilities"><small>02</small>Capabilities</a>
       <a href="#formulas"><small>03</small>Formulas</a>
-      <a href="#quality"><small>04</small>Quality</a>
-      <a href="#contact"><small>05</small>Contact</a>
+      <a href="#pathway"><small>04</small>Pathway</a>
+      <a href="#quality"><small>05</small>Quality</a>
+      <a href="#contact"><small>06</small>Contact</a>
     </nav>
     <div class="menu__foot">
       <a href="tel:+919814105639">+91 98141 05639</a>
@@ -124,9 +127,9 @@
           <p class="lede" data-reveal>InAura is a contract manufacturer of nutraceuticals and health supplements. We work with brand owners, distributors and retailers building private-label ranges, custom formulations and bulk supply for those who sell wellness for a living.</p>
           <p data-reveal style="--d:.1s">Formulation expertise, manufacturing discipline and commercial thinking, brought together so the products carrying your name are ready for scale. Every formula documented. Every batch traceable.</p>
           <dl class="facts" data-reveal style="--d:.2s">
-            <div><dt class="num">30<sup>+</sup></dt><dd>Ready-to-launch formulas</dd></div>
-            <div><dt class="num">07</dt><dd>Product categories</dd></div>
-            <div><dt class="num">04</dt><dd>Ways to partner</dd></div>
+            <div><dt class="num"><span data-count="30" data-pad="2">30</span><sup>+</sup></dt><dd>Ready-to-launch formulas</dd></div>
+            <div><dt class="num"><span data-count="7" data-pad="2">07</span></dt><dd>Product categories</dd></div>
+            <div><dt class="num"><span data-count="4" data-pad="2">04</span></dt><dd>Ways to partner</dd></div>
           </dl>
         </div>
       </div>
@@ -195,6 +198,52 @@
           <a class="link" href="#quality" data-reveal style="--d:.2s">Our quality approach</a>
         </div>
       </article>
+    </section>
+
+    <!-- ─────────────────────────── 03b DOSAGE FORMS ─────────────────────────── -->
+    <section class="forms" id="forms" data-nav-theme="light" aria-labelledby="forms-title">
+      <div class="forms__deco" data-parallax="-0.06">
+        <svg class="forms__lattice" viewBox="0 0 600 520" aria-hidden="true" focusable="false">
+        <g class="hexgrid"><path d="M150 40l43 25v50l-43 25-43-25V65zM236 90l43 25v50l-43 25-43-25v-50zM322 40l43 25v50l-43 25-43-25V65zM236 190l43 25v50l-43 25-43-25v-50zM408 90l43 25v50l-43 25-43-25v-50zM322 240l43 25v50l-43 25-43-25v-50z"/></g>
+        <g class="molecule"><path d="M70 420l60-34 60 34v68M190 420l60-34 62 36"/><circle cx="70" cy="420" r="9"/><circle cx="130" cy="386" r="7"/><circle cx="190" cy="420" r="10"/><circle cx="190" cy="488" r="7"/><circle cx="250" cy="386" r="8"/><circle cx="312" cy="422" r="9"/></g>
+      </svg>
+      </div>
+      <div class="wrap forms__head">
+        <div>
+          <p class="eyebrow eyebrow--hex" data-reveal>Dosage forms</p>
+          <h2 class="display display--m" id="forms-title" data-reveal>
+            <span class="line"><span style="--i:0">Tablets, capsules,</span></span>
+            <span class="line"><span style="--i:1"><em>by the numbers.</em></span></span>
+          </h2>
+        </div>
+        <p class="forms__intro" data-reveal style="--d:.15s">The catalogue at a glance, counted from the product labels. Pack format is read off each printed label; where a label has not yet been confirmed, the formula is shown separately rather than guessed.</p>
+      </div>
+
+      <div class="wrap">
+        <ul class="forms__grid" data-forms>
+          <li class="form-card form-card--tab" data-reveal data-tilt>
+            <svg class="form-card__art" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><circle class="halo" cx="60" cy="60" r="52"/><g class="pill-tab"><ellipse cx="60" cy="66" rx="34" ry="14" class="edge"/><ellipse cx="60" cy="58" rx="34" ry="14" class="top"/><path d="M30 58h60" class="score"/></g></svg>
+            <p class="form-card__n num"><span data-count="16" data-pad="2" data-forms-count="tablets">16</span></p>
+            <h3 class="serif">Tablets</h3>
+            <p>Formulas whose printed label reads &ldquo;30 tablets&rdquo;.</p>
+            <a class="link" href="#formulas">Browse the formulas</a>
+          </li>
+          <li class="form-card form-card--cap" data-reveal data-tilt style="--d:.1s">
+            <svg class="form-card__art" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><circle class="halo" cx="60" cy="60" r="52"/><g transform="rotate(-38 60 60)"><g class="cap-half cap-half--a"><path d="M60 42H40a18 18 0 0 0 0 36h20z"/></g><g class="cap-half cap-half--b"><path d="M60 42h20a18 18 0 0 1 0 36H60z"/></g></g></svg>
+            <p class="form-card__n num"><span data-count="8" data-pad="2" data-forms-count="capsules">08</span></p>
+            <h3 class="serif">Capsules</h3>
+            <p>Formulas whose printed label reads &ldquo;30 capsules&rdquo;.</p>
+            <a class="link" href="#formulas">Browse the formulas</a>
+          </li>
+          <li class="form-card form-card--tbc" data-reveal data-tilt style="--d:.2s" data-verify="dosage-forms">
+            <svg class="form-card__art" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><circle class="halo" cx="60" cy="60" r="52"/><path class="hex" d="M60 28l28 16v32L60 92 32 76V44z"/><path class="q" d="M54 52a6 6 0 1 1 9 5c-3 2-3 4-3 7M60 72v.5"/></svg>
+            <p class="form-card__n num"><span data-count="6" data-pad="2" data-forms-count="pending">06</span></p>
+            <h3 class="serif">Format to confirm</h3>
+            <p>Formulas whose pack format is awaiting label confirmation. <span class="tag">Placeholder</span> Add any further formats InAura manufactures once confirmed.</p>
+            <a class="link" href="#contact">Ask about a format</a>
+          </li>
+        </ul>
+      </div>
     </section>
 
     <!-- ─────────────────────────── 04 FORMULA COLLECTION ─────────────────────────── -->
@@ -300,6 +349,56 @@
             <li><strong>IEC</strong><span>Import–export registered</span></li>
           </ul>
         </div>
+
+        <div class="creds" data-verify="credentials">
+          <p class="eyebrow eyebrow--hex" data-reveal>Credentials &amp; documents <span class="tag tag--dark">Placeholders</span></p>
+          <ul class="creds__grid">
+            <li class="cred" data-reveal data-tilt>
+              <svg class="cred__hex" viewBox="0 0 64 72" aria-hidden="true" focusable="false"><path d="M32 3l27 15.5v35L32 69 5 53.5v-35z"/><path class="dash" d="M23 36h18"/></svg>
+              <h3 class="serif">FSSAI licence</h3>
+              <p>Licence number and scope: <em>to be supplied by InAura.</em></p>
+            </li>
+            <li class="cred" data-reveal data-tilt style="--d:.08s">
+              <svg class="cred__hex" viewBox="0 0 64 72" aria-hidden="true" focusable="false"><path d="M32 3l27 15.5v35L32 69 5 53.5v-35z"/><path class="dash" d="M23 36h18"/></svg>
+              <h3 class="serif">GMP certificate</h3>
+              <p>Issuing body, scope and validity: <em>to be supplied by InAura.</em></p>
+            </li>
+            <li class="cred" data-reveal data-tilt style="--d:.16s">
+              <svg class="cred__hex" viewBox="0 0 64 72" aria-hidden="true" focusable="false"><path d="M32 3l27 15.5v35L32 69 5 53.5v-35z"/><path class="dash" d="M23 36h18"/></svg>
+              <h3 class="serif">Import–export code</h3>
+              <p>IEC registration details: <em>to be supplied by InAura.</em></p>
+            </li>
+            <li class="cred cred--add" data-reveal data-tilt style="--d:.24s">
+              <svg class="cred__hex" viewBox="0 0 64 72" aria-hidden="true" focusable="false"><path d="M32 3l27 15.5v35L32 69 5 53.5v-35z"/><path class="dash" d="M32 28v16M24 36h16"/></svg>
+              <h3 class="serif">Further documents</h3>
+              <p>Space for any other certificate or audit report InAura can share on request.</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─────────────────────────── 07b PATHWAY ─────────────────────────── -->
+    <section class="path" id="pathway" data-nav-theme="light" aria-labelledby="path-title" style="--steps:5">
+      <div class="wrap path__grid">
+        <div class="path__side">
+          <div class="path__sticky">
+            <p class="eyebrow eyebrow--hex" data-reveal>From concept to COA</p>
+            <h2 class="display display--m" id="path-title" data-reveal>
+              <span class="line"><span style="--i:0">A documented</span></span>
+              <span class="line"><span style="--i:1"><em>pathway.</em></span></span>
+            </h2>
+            <p class="path__lede" data-reveal style="--d:.15s">Each formula moves through the same recorded stages, so what your team signs off is what ships.</p>
+            <svg class="helix" viewBox="0 0 160 420" aria-hidden="true" focusable="false" data-helix></svg>
+          </div>
+        </div>
+        <ol class="path__steps" data-path-steps>
+          <li class="pnode" data-reveal><span class="pnode__n num">01</span><div><h3 class="serif">Concept &amp; brief</h3><p>Target actives, dose and market are written down at the start.</p></div></li>
+          <li class="pnode" data-reveal><span class="pnode__n num">02</span><div><h3 class="serif">Documented formula</h3><p>Every formula is documented, with a full certificate of analysis (COA) at handover.</p></div></li>
+          <li class="pnode" data-reveal><span class="pnode__n num">03</span><div><h3 class="serif">Sample for sign-off</h3><p>Pre-production samples reach you for evaluation before production is scheduled.</p></div></li>
+          <li class="pnode" data-reveal><span class="pnode__n num">04</span><div><h3 class="serif">Batch-stamped, lab-tested</h3><p>Production runs are batch-stamped and lab-tested, with ingredients traceable to lot.</p></div></li>
+          <li class="pnode" data-reveal><span class="pnode__n num">05</span><div><h3 class="serif">COA &amp; export paperwork</h3><p>COA, regulatory and export documentation is supplied with finished goods.</p></div></li>
+        </ol>
       </div>
     </section>
 
@@ -456,6 +555,7 @@
           </div>
         </nav>
       </div>
+      <p class="footer__disclaimer" data-verify="disclaimer">Content on this website is for general business information about InAura's contract manufacturing services. It is not medical advice. Consult a qualified healthcare professional before using any supplement.</p>
       <div class="footer__bottom">
         <p>© <span data-year>2026</span> InAura. All rights reserved.</p>
         <p>Contract manufacturer of nutraceuticals &amp; health supplements.</p>
@@ -463,6 +563,8 @@
       </div>
     </div>
   </footer>
+
+  <a class="enquire" href="#contact" data-enquire aria-label="Enquire now: go to the inquiry form" tabindex="-1"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 4.5h11v7h-11zM2.8 4.8L8 9l5.2-4.2"/></svg><span>Enquire</span></a>
 
   <script type="module" src="/src/main.ts"></script>
 </body>

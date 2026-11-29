@@ -1,5 +1,5 @@
 import { ticker } from '../engine/timeline';
-import { scroll, track, Tracked } from '../engine/scroll';
+import { scroll, track, onResize, Tracked } from '../engine/scroll';
 
 /**
  * Sticky minimal navigation:
@@ -16,6 +16,18 @@ export function initNavigation() {
     sections.push({ t: track(el), theme: el.dataset.navTheme || 'light' });
   });
 
+  // reading progress bar, active-section link and the floating enquiry pill
+  const bar = nav.querySelector<HTMLElement>('[data-nav-progress]');
+  const pill = document.querySelector<HTMLAnchorElement>('[data-enquire]');
+  const contact = document.getElementById('contact');
+  const tContact = contact ? track(contact) : null;
+  const links = [...nav.querySelectorAll<HTMLAnchorElement>('.nav__links a')].map((a) => {
+    const el = document.querySelector<HTMLElement>(a.getAttribute('href') || '#');
+    return { a, t: el ? track(el) : null };
+  });
+  let docRead = 0, docH = document.documentElement.scrollHeight, lastP = -1, pillOn = false, current: HTMLAnchorElement | null = null;
+  onResize(() => { docH = document.documentElement.scrollHeight; });
+
   let theme = '', scrolled = false, hidden = false, travel = 0;
   const menu = document.getElementById('menu')!;
   const toggle = nav.querySelector<HTMLButtonElement>('.nav__toggle')!;
@@ -30,6 +42,24 @@ export function initNavigation() {
 
     const sc = scroll.y > 24;
     if (sc !== scrolled) { scrolled = sc; nav.classList.toggle('is-scrolled', sc); }
+
+    // layout can still settle after load (fonts, images, filters): re-read near the bottom only
+    if (scroll.y + scroll.vh > docH - 200 && performance.now() - docRead > 500) { docRead = performance.now(); docH = document.documentElement.scrollHeight; }
+    if (bar) {
+      const p = Math.round(Math.min(1, scroll.y / Math.max(1, docH - scroll.vh)) * 1000) / 1000;
+      if (p !== lastP) { lastP = p; bar.style.transform = `scaleX(${p})`; }
+    }
+    let now: HTMLAnchorElement | null = null;
+    for (const l of links) if (l.t && probe >= l.t.top && probe < l.t.top + l.t.height) now = l.a;
+    if (now !== current) {
+      current?.removeAttribute('aria-current');
+      now?.setAttribute('aria-current', 'true');
+      current = now;
+    }
+    if (pill && tContact) {
+      const on = !menuOpen && scroll.y > scroll.vh * 0.9 && scroll.y + scroll.vh < tContact.top + 120;
+      if (on !== pillOn) { pillOn = on; pill.classList.toggle('is-on', on); pill.tabIndex = on ? 0 : -1; }
+    }
 
     // hide after travelling 80px down, reveal after 40px up
     if (scroll.direction > 0) travel = Math.max(0, travel) + Math.abs(scroll.velocity) / 60;

@@ -1,0 +1,209 @@
+/*
+ * Clinical layer: a restrained pharmaceutical register on top of the InAura brand.
+ * Medical teal + navy for information, a muted green for trust marks, hex / molecule /
+ * capsule / helix motifs drawn as inline SVG. The ivory/forest/bronze brand is untouched.
+ * Everything animated here has a finished static state (see the reduced-motion block).
+ */
+:root {
+  --navy: #0B2236;
+  --teal: #0B6B73;          /* 5.5:1 on ivory, 6.0:1 on clinical white */
+  --teal-light: #5FD0D4;    /* 8:1 on forest and navy */
+  --trust: #2E7D5B;         /* 4.7:1 on clinical white */
+  --clinical: #F7FAFA;
+  --clinical-rule: rgba(11, 34, 54, 0.12);
+  --slate: #4A5B6B;         /* 6.7:1 on clinical white */
+}
+
+/* ── Small shared pieces ─────────────────────────────────────────────── */
+.eyebrow--hex { display: inline-flex; align-items: center; gap: 12px; color: var(--teal); }
+.eyebrow--hex::before {
+  content: ''; width: 12px; height: 13px; flex: none; background: currentColor;
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+}
+.tag {
+  display: inline-block; padding: 1px 8px; vertical-align: 1px;
+  font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+  color: #5B4300; background: #FFF1BF; border: 1px dashed #B58A00; border-radius: 99px;
+}
+.tag--dark { color: #F6E7B0; background: rgba(246, 231, 176, 0.1); border-color: rgba(246, 231, 176, 0.5); margin-left: 8px; }
+
+/* ── Navigation: reading progress ───────────────────────────────────── */
+.nav__progress { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; overflow: hidden; pointer-events: none; opacity: 0; transition: opacity 0.5s var(--ease); }
+.nav.is-scrolled .nav__progress { opacity: 1; }
+.nav__progress i { display: block; height: 100%; background: var(--teal-light); transform: scaleX(0); transform-origin: 0 50%; }
+.nav[data-theme='light'] .nav__progress i { background: var(--teal); }
+.nav__links a[aria-current='true']::after { transform: scaleX(1); transform-origin: left; }
+
+/* ── Floating enquiry pill ──────────────────────────────────────────── */
+.enquire {
+  position: fixed; z-index: 95; right: clamp(14px, 2vw, 32px); bottom: clamp(14px, 2vw, 28px);
+  display: inline-flex; align-items: center; gap: 10px; height: 48px; padding: 0 20px 0 16px;
+  background: var(--navy); color: #fff; border-radius: 99px;
+  font-size: 13px; font-weight: 600; letter-spacing: 0.02em;
+  box-shadow: 0 10px 30px rgba(4, 14, 24, 0.35), 0 0 0 1px rgba(95, 208, 212, 0.35);
+  opacity: 0; visibility: hidden; transform: translateY(14px);
+  transition: opacity 0.5s var(--ease), transform 0.7s var(--ease), visibility 0s 0.5s, background-color 0.4s;
+}
+.enquire.is-on { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+.enquire:hover { background: var(--teal); }
+.enquire:focus-visible { outline-color: var(--teal-light); }
+.enquire svg { width: 18px; height: 18px; fill: none; stroke: var(--teal-light); stroke-width: 1.3; stroke-linejoin: round; transition: stroke 0.4s; }
+.enquire:hover svg { stroke: #fff; }
+
+/* ── Dosage forms: clinical white, staggered card grid ──────────────── */
+.forms { background: var(--clinical); color: var(--navy); padding-block: clamp(100px, 12vw, 180px); overflow: clip; }
+.forms .eyebrow { margin-bottom: 26px; }
+.forms em { color: var(--teal); }
+.forms__head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); align-items: end; margin-bottom: clamp(50px, 7vw, 100px); }
+.forms__head > div { grid-column: 1 / span 8; }
+.forms__intro { grid-column: 9 / span 4; color: var(--slate); padding-bottom: 0.6em; }
+.forms__deco { position: absolute; top: 0; right: -3%; width: min(36vw, 500px); pointer-events: none; opacity: 0.85; }
+.forms__deco svg { width: 100%; height: auto; overflow: visible; }
+.forms__deco .hexgrid path { fill: none; stroke: var(--teal); stroke-opacity: 0.16; stroke-width: 1.2; }
+.forms__deco .molecule path { fill: none; stroke: var(--teal); stroke-opacity: 0.35; stroke-width: 1.4; }
+.forms__deco .molecule circle { fill: var(--clinical); stroke: var(--teal); stroke-opacity: 0.5; stroke-width: 1.4; }
+.forms > .wrap { position: relative; z-index: 1; }
+
+.forms__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); align-items: start; }
+.forms__grid > li:nth-child(2) { margin-top: clamp(30px, 5vw, 76px); }
+.forms__grid > li:nth-child(3) { margin-top: clamp(60px, 10vw, 152px); }
+
+.form-card, .cred { will-change: transform; }
+.form-card {
+  position: relative; display: flex; flex-direction: column; gap: 14px;
+  padding: clamp(24px, 2.6vw, 38px); min-height: clamp(340px, 30vw, 440px);
+  background: #fff; border: 1px solid var(--clinical-rule); border-radius: 4px;
+  box-shadow: 0 1px 0 rgba(11, 34, 54, 0.04), 0 24px 48px -32px rgba(11, 34, 54, 0.25);
+  transition: border-color 0.5s var(--ease), box-shadow 0.6s var(--ease);
+}
+.form-card:hover, .form-card:focus-within { border-color: rgba(11, 107, 115, 0.5); box-shadow: 0 1px 0 rgba(11, 34, 54, 0.04), 0 34px 60px -30px rgba(11, 107, 115, 0.45); }
+.form-card__art { width: clamp(88px, 8vw, 120px); height: auto; margin-bottom: auto; }
+.form-card__n { font-size: clamp(5rem, 8vw, 8.4rem); line-height: 0.82; color: var(--navy); margin-top: 28px; }
+.form-card h3 { font-size: clamp(1.8rem, 2.4vw, 2.5rem); line-height: 1; color: var(--teal); }
+.form-card p:not(.form-card__n) { color: var(--slate); font-size: 15px; max-width: 34ch; }
+.form-card .link { margin-top: 6px; color: var(--navy); align-self: flex-start; }
+.form-card--tbc { border-style: dashed; background: transparent; box-shadow: none; }
+
+.form-card__art .halo { fill: rgba(11, 107, 115, 0.06); stroke: rgba(11, 107, 115, 0.2); stroke-dasharray: 3 5; }
+.pill-tab { transition: transform 0.7s var(--ease); }
+.pill-tab .edge { fill: #0A5961; }
+.pill-tab .top { fill: var(--teal); }
+.pill-tab .score { fill: none; stroke: rgba(255, 255, 255, 0.55); stroke-width: 2; stroke-linecap: round; }
+.form-card--tab:hover .pill-tab, .form-card--tab:focus-within .pill-tab { transform: translateY(-5px); }
+.cap-half { transition: transform 0.8s var(--ease); }
+.cap-half--a path { fill: var(--teal); }
+.cap-half--b path { fill: #fff; stroke: var(--teal); stroke-width: 2; }
+.form-card--cap:hover .cap-half--a, .form-card--cap:focus-within .cap-half--a { transform: translateX(-7px); }
+.form-card--cap:hover .cap-half--b, .form-card--cap:focus-within .cap-half--b { transform: translateX(7px); }
+.form-card--tbc .hex { fill: none; stroke: var(--trust); stroke-width: 2; stroke-dasharray: 5 4; }
+.form-card--tbc .q { fill: none; stroke: var(--trust); stroke-width: 3; stroke-linecap: round; }
+
+/* ── Pathway: sticky story + drawing helix ──────────────────────────── */
+.path { background: var(--clinical); color: var(--navy); padding-block: clamp(100px, 12vw, 180px); --p: 0; }
+.path em { color: var(--teal); }
+.path .eyebrow { margin-bottom: 26px; }
+.path__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); align-items: start; }
+.path__side { grid-column: 1 / span 5; align-self: stretch; }
+.path__sticky { position: sticky; top: calc(var(--nav-h) + 28px); display: flex; flex-direction: column; gap: 22px; }
+.path__lede { color: var(--slate); max-width: 34ch; }
+.helix { width: auto; height: clamp(170px, 32vh, 340px); max-width: 100%; overflow: visible; margin-top: 6px; }
+.helix .strand { fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.helix .strand--a { stroke: var(--teal); }
+.helix .strand--b { stroke: var(--navy); }
+.helix .rung { stroke: var(--trust); stroke-width: 1.6; stroke-linecap: round; opacity: 0; transition: opacity 0.6s var(--ease); }
+.helix .rung.on { opacity: 0.8; }
+.helix .node { fill: #fff; stroke: var(--teal); stroke-width: 1.6; opacity: 0; transition: opacity 0.6s var(--ease); }
+.helix .node.on { opacity: 1; }
+.helix.is-static .strand { stroke-dashoffset: 0; }
+
+.path__steps { grid-column: 7 / span 6; position: relative; padding-left: clamp(30px, 3vw, 46px); }
+.path__steps::before, .path__steps::after { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; }
+.path__steps::before { background: var(--clinical-rule); }
+.path__steps::after { background: linear-gradient(var(--teal), var(--trust)); transform: scaleY(var(--p)); transform-origin: 50% 0; }
+.pnode { position: relative; display: grid; grid-template-columns: clamp(56px, 6vw, 84px) 1fr; column-gap: 12px; padding-block: clamp(34px, 7vh, 80px); border-top: 1px solid var(--clinical-rule); }
+.pnode:first-child { border-top: 0; padding-top: 0; }
+.pnode:nth-child(even) { --shift: clamp(0px, 5vw, 80px); margin-left: var(--shift); }
+.pnode::before {
+  content: ''; position: absolute; left: calc(-1 * clamp(30px, 3vw, 46px) - 7px - var(--shift, 0px)); top: clamp(40px, 7.4vh, 88px);
+  width: 16px; height: 18px; background: #fff;
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  box-shadow: inset 0 0 0 2px var(--clinical-rule);
+  transition: background-color 0.5s var(--ease), transform 0.6s var(--ease);
+}
+.pnode:first-child::before { top: 8px; }
+.pnode.is-lit::before { background: var(--teal); transform: scale(1.25); }
+.pnode__n { font-size: clamp(2.6rem, 4.4vw, 4.6rem); line-height: 0.9; color: #5B6E7E; transition: color 0.6s var(--ease); -webkit-text-stroke: 0; }
+.pnode.is-lit .pnode__n { color: var(--teal); }
+.pnode h3 { font-size: clamp(1.7rem, 2.5vw, 2.6rem); line-height: 1.02; margin-bottom: 10px; }
+.pnode p { color: var(--slate); max-width: 40ch; }
+
+/* ── Credentials (placeholders) inside the dark quality section ──────── */
+.creds { grid-column: 1 / -1; padding-top: 34px; border-top: 1px solid var(--rule-light); display: flex; flex-direction: column; gap: 26px; }
+.creds .eyebrow { color: var(--teal-light); margin: 0; }
+.creds__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); }
+.cred {
+  display: flex; flex-direction: column; gap: 10px; padding: 26px 24px 28px;
+  border: 1px dashed rgba(244, 240, 231, 0.34); border-radius: 4px; background: rgba(244, 240, 231, 0.04);
+  transition: border-color 0.5s var(--ease), background-color 0.5s var(--ease);
+}
+.cred:hover { border-color: var(--teal-light); background: rgba(95, 208, 212, 0.07); }
+.cred__hex { width: 52px; height: auto; margin-bottom: 8px; }
+.cred__hex path:first-child { fill: none; stroke: var(--teal-light); stroke-width: 2; stroke-linejoin: round; stroke-dasharray: 5 4; }
+/* neutral glyph on purpose: a tick would read as 'verified' before any document exists */
+.cred__hex .dash { fill: none; stroke: var(--ivory-soft); stroke-width: 3; stroke-linecap: round; }
+.cred h3 { font-size: clamp(1.4rem, 1.7vw, 1.8rem); line-height: 1.05; }
+.cred p { font-size: 14px; color: var(--ivory-soft); }
+.cred em { font-style: normal; color: #F6E7B0; }
+.cred--add { border-color: rgba(244, 240, 231, 0.2); }
+
+.footer__disclaimer { margin-top: clamp(50px, 6vw, 90px); padding-top: 22px; border-top: 1px solid var(--rule-light); font-size: 13px; line-height: 1.6; color: var(--ivory-soft); max-width: 78ch; }
+
+/* ── Hover / tilt ───────────────────────────────────────────────────── */
+html.js [data-reveal][data-tilt].is-in.is-tilting:not(h2) { transition: transform 0.25s ease-out, border-color 0.5s var(--ease), box-shadow 0.6s var(--ease), background-color 0.5s var(--ease); }
+html.js [data-reveal][data-tilt].is-in.is-tilting:not(h2) { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .card > article.is-tilting { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform 0.25s ease-out; }
+}
+
+/* ── No JavaScript: finished static state ──────────────────────────── */
+html:not(.js) .path { --p: 1; }
+html:not(.js) .pnode::before { background: var(--teal); }
+html:not(.js) .pnode__n { color: var(--teal); }
+html:not(.js) .helix { display: none; }
+
+/* ── Responsive ─────────────────────────────────────────────────────── */
+@media (max-width: 1100px) {
+  .forms__head > div { grid-column: 1 / -1; }
+  .forms__intro { grid-column: 1 / span 8; margin-top: 26px; }
+  .creds__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .path__side { grid-column: 1 / span 5; }
+  .path__steps { grid-column: 6 / span 7; }
+}
+@media (max-width: 900px) {
+  .forms__grid { grid-template-columns: 1fr; }
+  .forms__grid > li:nth-child(n) { margin-top: 0; }
+  .form-card { min-height: 0; flex-direction: column; }
+  .form-card__art { margin-bottom: 0; }
+  .form-card__n { margin-top: 6px; }
+  .forms__intro { grid-column: 1 / -1; }
+  .forms__deco { display: none; }
+  .path__side, .path__steps { grid-column: 1 / -1; }
+  .path__sticky { position: static; margin-bottom: 44px; }
+  .helix { display: none; }
+  .pnode:nth-child(even) { --shift: 0px; }
+}
+@media (max-width: 560px) {
+  .creds__grid { grid-template-columns: 1fr; }
+  .enquire span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .enquire { width: 52px; height: 52px; padding: 0; justify-content: center; }
+}
+
+/* ── Reduced motion: finished static states ─────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .path { --p: 1; }
+  .helix .strand { stroke-dashoffset: 0; }
+  .helix .rung, .helix .node { opacity: 0.85; }
+  .pnode::before { background: var(--teal); }
+  .pnode__n { color: var(--teal); }
+  .enquire { transition: none; }
+}
