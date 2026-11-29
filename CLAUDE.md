@@ -22,7 +22,8 @@ src/engine/
   transitions.ts           reveal-on-enter (IO + offset-driven for clip-path masks), parallax
 src/shaders/scene.frag     uber shader: LIGHT / GLASS / POWDER / STEEL materials + jar compositing
 src/components/*.ts        one controller per section; they only mutate scene.state and classes
-src/styles/*.css           tokens, type, layout, components, sections, animations, responsive
+  pharma.ts                counters, pointer tilt, concept-to-COA helix + timeline (all with static end states)
+src/styles/*.css           tokens, type, layout, components, sections, pharma (clinical teal/navy layer), animations, responsive
 ```
 
 ### Frame order (ticker priorities)

@@ -52,3 +52,12 @@ Used exactly as published: +91 98141 05639 · guptamanav99@yahoo.com · LDH–ML
 - Product photography for the 6 formulas listed in C4–C5.
 - A form endpoint for `VITE_FORM_ENDPOINT` (see `README.md`).
 - Vector (SVG) logo files. The current logo is a mask derived from the 1600 px raster.
+
+## F. Placeholders added by the clinical-layer update
+
+Marked in `index.html` with `data-verify` attributes and a visible "Placeholder" tag where a visitor would see them.
+
+- **Quality → Credentials & documents** (`data-verify="credentials"`): four cards for the FSSAI licence, GMP certificate, IEC registration and "further documents". They carry no numbers, issuers or dates. Replace each "to be supplied by InAura" line with the real licence/certificate detail (or remove the card), and swap the tick icon for the official mark only once verified.
+- **Dosage forms → "Format to confirm"** (`data-verify="dosage-forms"`): counts the 6 formulas without a confirmed label format. Add any further formats InAura actually makes (powders, softgels, liquids, etc.) only after confirmation. The tablet and capsule counts are computed from `src/content/content.ts`.
+- **Concept to COA pathway**: the five stages reuse statements already on the live site (documented formula with COA, pre-production samples, batch-stamped and lab-tested runs, traceable lots, COA and export documentation). Confirm the sequence matches the real process.
+- **Footer disclaimer** (`data-verify="disclaimer"`): neutral wording, not legal text. Have the client or their regulatory adviser approve it.

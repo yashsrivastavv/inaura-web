@@ -43,7 +43,9 @@ Each section has its own composition, so no two read alike:
 | Formulas | Tonal tiles tinted by each label's own colour; text filters with counts; card-wide enquiry targets |
 | Ingredients | Pinned, six-step story; the WebGL powder colour and the real jar both transition per step |
 | Process | Pinned split screen; materials change while a rail and steps advance |
-| Quality | Large statement, caustic-lit media, four roman-numeral points, a standards row |
+| Dosage forms | Clinical-white card grid on a descending stagger; tablet/capsule/"to confirm" counts computed from the catalogue; hex + molecule lattice; cards tilt on hover |
+| Pathway | Sticky title with a scroll-drawn DNA helix beside a five-node timeline whose rail fills as you read |
+| Quality | Large statement, caustic-lit media, four roman-numeral points, a standards row, dashed placeholder credential cards |
 | Why | Six big serif statements that come into full ink as they cross the reading line |
 | CTA | Full-viewport closing scene with a single jar on the ledge |
 | Contact | Underline-style fields and segmented inquiry types |
@@ -57,3 +59,7 @@ Each section has its own composition, so no two read alike:
 - **Transitions** between WebGL materials and jar textures use an fbm-shaped diagonal mask with displacement, never a flat crossfade.
 - **Reduced motion** gives a static page: reveals are instant, shader time is frozen, and pinned sections still step.
 - **Phones** use a lower internal resolution, 4 fbm octaves instead of 5, and dedicated compositions.
+
+## Clinical layer
+
+A pharmaceutical register added on top of the brand, not instead of it: `--teal #0B6B73` (informational accent, 5.5:1 on ivory), `--teal-light #5FD0D4` (on forest/navy), `--navy #0B2236`, `--trust #2E7D5B` (muted green for trust marks) and `--clinical #F7FAFA`. Motifs are inline SVG: hexagon bullets and lattice, molecule, capsule/tablet, helix. The nav gains a reading-progress rule and active-section underline, and an Enquire pill appears after the hero and hides once the contact form is near. With reduced motion, counters show final values, the helix is fully drawn and the timeline is lit.
