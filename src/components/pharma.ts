@@ -46,8 +46,17 @@ function initCounters() {
   const io = new IntersectionObserver((entries) => {
     for (const e of entries) if (e.isIntersecting) { run(e.target as HTMLElement); io.unobserve(e.target); }
   }, { rootMargin: '0px 0px -10% 0px' });
-  // Start from zero only just before the count runs, so the layout never changes size.
-  els.forEach((el) => { el.textContent = String(0).padStart(Number(el.dataset.pad || 0), '0'); io.observe(el); });
+  // Only elements still below the fold start from zero; anything already visible is left alone.
+  // Assistive tech gets the final value, not the intermediate digits.
+  els.forEach((el) => {
+    const final = el.textContent || '';
+    const sr = document.createElement('span');
+    sr.className = 'sr-only'; sr.textContent = final;
+    el.setAttribute('aria-hidden', 'true');
+    el.after(sr);
+    if (el.getBoundingClientRect().top > innerHeight) el.textContent = String(0).padStart(Number(el.dataset.pad || 0), '0');
+    io.observe(el);
+  });
 }
 
 /** Subtle 3D tilt that follows the pointer; fine pointers only. */
@@ -76,8 +85,18 @@ function initTilt() {
     el.classList.add('is-tilting');
     set(el, ((e.clientX - rect.left) / rect.width - 0.5) * 2, ((e.clientY - rect.top) / rect.height - 0.5) * 2);
   }, { passive: true });
-  // geometry moves while scrolling; re-read on the next pointer event
+  // geometry moves while scrolling or while a reveal transition runs; re-read on the next pointer event
   window.addEventListener('scroll', () => { rect = null; }, { passive: true });
+  document.addEventListener('transitionend', (e) => {
+    if ((e.target as HTMLElement).classList?.contains('is-tilting')) return;
+    rect = null;
+  }, true);
+  const clear = () => {
+    if (target) reset(target.matches('.card') ? target.querySelector<HTMLElement>('article')! : target);
+    target = null; rect = null;
+  };
+  document.documentElement.addEventListener('pointerleave', clear);
+  window.addEventListener('blur', clear);
 }
 
 /** Helix + timeline for the "concept to COA" section. */

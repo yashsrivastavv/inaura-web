@@ -132,7 +132,7 @@
 }
 .pnode:first-child::before { top: 8px; }
 .pnode.is-lit::before { background: var(--teal); transform: scale(1.25); }
-.pnode__n { font-size: clamp(2.6rem, 4.4vw, 4.6rem); line-height: 0.9; color: #7A8D9C; transition: color 0.6s var(--ease); -webkit-text-stroke: 0; }
+.pnode__n { font-size: clamp(2.6rem, 4.4vw, 4.6rem); line-height: 0.9; color: #5B6E7E; transition: color 0.6s var(--ease); -webkit-text-stroke: 0; }
 .pnode.is-lit .pnode__n { color: var(--teal); }
 .pnode h3 { font-size: clamp(1.7rem, 2.5vw, 2.6rem); line-height: 1.02; margin-bottom: 10px; }
 .pnode p { color: var(--slate); max-width: 40ch; }
@@ -148,10 +148,9 @@
 }
 .cred:hover { border-color: var(--teal-light); background: rgba(95, 208, 212, 0.07); }
 .cred__hex { width: 52px; height: auto; margin-bottom: 8px; }
-.cred__hex path:first-child { fill: none; stroke: var(--teal-light); stroke-width: 2; stroke-linejoin: round; }
-.cred__hex .tick { fill: none; stroke: var(--teal-light); stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 60; stroke-dashoffset: 0; }
-html.js .cred:not(.is-in) .tick { stroke-dashoffset: 60; }
-html.js .cred.is-in .tick { transition: stroke-dashoffset 1.1s var(--ease) calc(var(--d, 0s) + 0.5s); }
+.cred__hex path:first-child { fill: none; stroke: var(--teal-light); stroke-width: 2; stroke-linejoin: round; stroke-dasharray: 5 4; }
+/* neutral glyph on purpose: a tick would read as 'verified' before any document exists */
+.cred__hex .dash { fill: none; stroke: var(--ivory-soft); stroke-width: 3; stroke-linecap: round; }
 .cred h3 { font-size: clamp(1.4rem, 1.7vw, 1.8rem); line-height: 1.05; }
 .cred p { font-size: 14px; color: var(--ivory-soft); }
 .cred em { font-style: normal; color: #F6E7B0; }
@@ -163,8 +162,14 @@ html.js .cred.is-in .tick { transition: stroke-dashoffset 1.1s var(--ease) calc(
 html.js [data-reveal][data-tilt].is-in.is-tilting:not(h2) { transition: transform 0.25s ease-out, border-color 0.5s var(--ease), box-shadow 0.6s var(--ease), background-color 0.5s var(--ease); }
 html.js [data-reveal][data-tilt].is-in.is-tilting:not(h2) { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .card > article { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform 0.35s ease-out; }
+  .card > article.is-tilting { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform 0.25s ease-out; }
 }
+
+/* ── No JavaScript: finished static state ──────────────────────────── */
+html:not(.js) .path { --p: 1; }
+html:not(.js) .pnode::before { background: var(--teal); }
+html:not(.js) .pnode__n { color: var(--teal); }
+html:not(.js) .helix { display: none; }
 
 /* ── Responsive ─────────────────────────────────────────────────────── */
 @media (max-width: 1100px) {

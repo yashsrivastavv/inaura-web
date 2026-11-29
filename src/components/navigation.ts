@@ -43,6 +43,8 @@ export function initNavigation() {
     const sc = scroll.y > 24;
     if (sc !== scrolled) { scrolled = sc; nav.classList.toggle('is-scrolled', sc); }
 
+    // layout can still settle after load (fonts, images, filters): re-read near the bottom only
+    if (scroll.y + scroll.vh > docH - 200) docH = document.documentElement.scrollHeight;
     if (bar) {
       const p = Math.round(Math.min(1, scroll.y / Math.max(1, docH - scroll.vh)) * 1000) / 1000;
       if (p !== lastP) { lastP = p; bar.style.transform = `scaleX(${p})`; }
